@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Museo Web de la Evolución Gráfica: cinco momentos de la graficación por computadora, un laboratorio de color RGB/HSV y un algoritmo de conversión probado." />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Del haz de electrones al navegador · Museo Web de la Evolución Gráfica</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header>
+      <nav aria-label="Navegación principal">
+        <a href="#evolucion">Evolución</a><a href="#aplicacion">Aplicación</a><a href="#laboratorio">Color</a><a href="#algoritmo">Algoritmo</a><a href="#glosario">Glosario</a><a href="#conclusion">Cierre</a><a href="#fuentes">Fuentes</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <!-- 1. Portada -->
+      <section class="hero" aria-labelledby="titulo">
+        <p class="kicker">Museo Web de la Evolución Gráfica</p>
+        <h1 id="titulo">Del haz de electrones al navegador</h1>
+        <p class="lead"><strong>Graficación por computadora</strong> es convertir datos en imágenes que una persona puede ver, explorar y usar para decidir: una lista de números se vuelve una gráfica, una cuadrícula de píxeles se vuelve una foto y un modelo se vuelve un mundo 3D que responde a mis acciones.</p>
+        <p>Autor: Joshua Castillo</p>
+        <p class="note">Recorrido sugerido: cinco momentos → una aplicación real → tres experimentos con color → el algoritmo RGB → HSV → glosario → cierre.</p>
+      </section>
+
+      <!-- 2. Cinco momentos -->
+      <section id="evolucion" aria-labelledby="h-evolucion">
+        <h2 id="h-evolucion">Cinco momentos de la evolución</h2>
+        <p>Cada momento sigue la misma cadena: <strong>había un problema → apareció una tecnología → permitió algo nuevo → hoy lo seguimos usando.</strong></p>
+        <ol class="timeline">
+          <li>
+            <article>
+              <p class="tag">Momento 1 · Primeros sistemas</p>
+              <h3>La imagen como salida: la pantalla CRT</h3>
+              <figure>
+                <img src="./assets/crt-grafica.svg" width="320" height="200" alt="Ilustración de un monitor CRT antiguo que muestra una gráfica de línea verde con ejes, sobre fondo negro." />
+                <figcaption>Ilustración propia inspirada en las pantallas CRT de los primeros sistemas gráficos.</figcaption>
+              </figure>
+              <p><strong>Limitación anterior:</strong> los resultados salían en tarjetas perforadas o listados de números; sin una representación visual era difícil reconocer tendencias, formas y relaciones entre variables.</p>
+              <p><strong>Cambio:</strong> la pantalla CRT (tubo de rayos catódicos) dibujaba líneas y puntos en tiempo real dirigiendo un haz de electrones sobre una pantalla fosforescente.</p>
+              <p><strong>Impacto:</strong> se pudieron reconocer subidas, bajadas y comparaciones en los datos sin leer fila por fila.</p>
+              <p><strong>Ejemplo actual:</strong> la app del clima del teléfono, que muestra con una gráfica cómo cambia la temperatura durante el día.</p>
+              <p class="source">Fuente: <a href="https://es.wikipedia.org/wiki/Sketchpad">Wikipedia — Sketchpad</a>.</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <p class="tag">Momento 2 · Interacción directa</p>
+              <h3>Sketchpad: dibujar tocando la pantalla</h3>
+              <figure>
+                <img src="./assets/sketchpad-lapiz.svg" width="320" height="200" alt="Ilustración de una pantalla redonda con un triángulo verde; la punta de un lápiz óptico señala uno de sus vértices." />
+                <figcaption>Ilustración propia de una persona editando una figura con lápiz óptico, como en Sketchpad (1963).</figcaption>
+              </figure>
+              <p><strong>Limitación anterior:</strong> aunque ya había pantallas y lápices ópticos, un dibujo geométrico se describía con instrucciones y números; corregir un error obligaba a reescribir los datos y regenerar todo.</p>
+              <p><strong>Cambio:</strong> Sketchpad (Ivan Sutherland, 1963) reunió lápiz óptico, pantalla y comandos para dibujar, copiar, mover, escalar figuras y aplicarles restricciones, como hacer dos líneas paralelas.</p>
+              <p><strong>Impacto:</strong> se podía corregir un dibujo tocando directamente una figura; se movía o borraba una parte y el resto se ajustaba.</p>
+              <p><strong>Ejemplo actual:</strong> Figma, donde selecciono un rectángulo y lo muevo o estiro directamente en el lienzo.</p>
+              <p class="source">Fuente: <a href="https://en.wikipedia.org/wiki/Sketchpad">Wikipedia — Sketchpad (inglés)</a>.</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <p class="tag">Momento 3 · Imagen rasterizada</p>
+              <h3>Cada píxel guarda su propio color</h3>
+              <figure>
+                <img src="./assets/raster-pixeles.svg" width="320" height="200" alt="Cuadrícula ampliada de 8 por 5 píxeles en tonos azules y verdes; el píxel (2, 1) está marcado con un borde blanco." />
+                <figcaption>Ilustración propia: una imagen ampliada hasta ver sus píxeles.</figcaption>
+              </figure>
+              <p><strong>Limitación anterior:</strong> un sistema vectorial guarda líneas y figuras con coordenadas, así que no describe bien los cambios suaves de color de una fotografía, como la piel o un cielo degradado; retocar una zona pequeña era casi imposible.</p>
+              <p><strong>Cambio:</strong> la imagen rasterizada es una cuadrícula de píxeles que guarda, para cada posición, un color (normalmente R, G y B).</p>
+              <p><strong>Impacto:</strong> como cada píxel tiene su propio color, se puede retocar una zona pequeña —quitar una mancha, cambiar el color de los ojos— sin tocar el resto.</p>
+              <p><strong>Ejemplo actual:</strong> GIMP o Adobe Photoshop, que pintan, borran o recolorean píxeles y zonas seleccionadas.</p>
+              <p class="source">Fuente: <a href="https://es.wikipedia.org/wiki/Imagen_de_mapa_de_bits">Wikipedia — Imagen de mapa de bits</a>.</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <p class="tag">Momento 4 · Aceleración</p>
+              <h3>La GPU: miles de cálculos al mismo tiempo</h3>
+              <figure>
+                <img src="./assets/gpu-paralelo.svg" width="320" height="200" alt="Ilustración de una tarjeta gráfica con dos ventiladores y un chip central formado por una cuadrícula de núcleos pequeños." />
+                <figcaption>Ilustración propia: la cuadrícula del chip representa núcleos que trabajan en paralelo.</figcaption>
+              </figure>
+              <p><strong>Limitación anterior:</strong> si la imagen tarda en actualizarse después de presionar un botón, la persona ve su acción tarde, apunta mal o choca; en un simulador, el retraso hace que la práctica no se parezca a la realidad.</p>
+              <p><strong>Cambio:</strong> la GPU tiene miles de núcleos que calculan en paralelo vértices, iluminación y el color de millones de píxeles.</p>
+              <p><strong>Impacto:</strong> se muestran 60 o más imágenes por segundo: movimiento fluido, respuesta inmediata a los controles y escenas 3D más detalladas.</p>
+              <p><strong>Ejemplo actual:</strong> Minecraft o Fortnite, donde la cámara responde al instante al mouse o al control.</p>
+              <p class="source">Fuente: <a href="https://es.wikipedia.org/wiki/Unidad_de_procesamiento_gr%C3%A1fico">Wikipedia — Unidad de procesamiento gráfico</a>.</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <p class="tag">Momento 5 · La web</p>
+              <h3>Canvas y WebGL: gráficos sin complementos</h3>
+              <figure>
+                <img src="./assets/canvas-navegador.svg" width="320" height="200" alt="Ilustración de una ventana de navegador que muestra un cubo 3D azul con la etiqueta WebGL." />
+                <figcaption>Ilustración propia de un modelo 3D dibujado dentro del navegador.</figcaption>
+              </figure>
+              <p><strong>Limitación anterior:</strong> para ver animaciones o juegos había que instalar complementos como Flash o Java; cada navegador necesitaba su versión, había que actualizarlos y muchos fallaban o eran inseguros.</p>
+              <p><strong>Cambio:</strong> Canvas es un elemento de HTML donde JavaScript dibuja figuras, texto e imágenes en 2D; WebGL usa la GPU desde el navegador para dibujar gráficos 2D y 3D acelerados.</p>
+              <p><strong>Impacto:</strong> un sitio puede ofrecer juegos, mapas y modelos 3D que se abren solo con un enlace, en computadora o teléfono.</p>
+              <p><strong>Ejemplo actual:</strong> Google Maps, donde muevo, acerco y giro el mapa con edificios en 3D.</p>
+              <p class="source">Fuente: <a href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API">MDN Web Docs — WebGL API</a>.</p>
+            </article>
+          </li>
+        </ol>
+        <p class="note"><strong>Comparación:</strong> con los primeros sistemas una persona solo podía mirar imágenes simples en un monitor de rayos catódicos. Hoy, dentro de un navegador, puede explorar mundos 3D interactivos en tiempo real. Las dos tecnologías que más ayudaron a ese cambio fueron la GPU y el par Canvas/WebGL.</p>
+      </section>
+
+      <!-- 3. Aplicación real -->
+      <section id="aplicacion" aria-labelledby="h-aplicacion">
+        <h2 id="h-aplicacion">Una aplicación real: planear una ruta a pie</h2>
+        <p>Analicé la muestra local de la misión: una ruta ficticia del <em>Museo Comunitario</em> al <em>Parque del Lago</em>, a pie. La función es la misma que describe la <a href="https://support.google.com/maps/">Ayuda de Google Maps</a> para obtener instrucciones.</p>
+        <ol class="chain">
+          <li><strong>Usuario:</strong> una persona que necesita caminar de un punto a otro.</li>
+          <li><strong>Problema:</strong> antes de salir, necesita elegir qué trayecto tomar.</li>
+          <li><strong>Datos de entrada:</strong> origen (Museo Comunitario), destino (Parque del Lago) y medio (a pie).</li>
+          <li><strong>Representación:</strong> el origen se marca con la letra O y el destino con D; la ruta A es una línea continua (12 min, 900 m) y la ruta B una línea discontinua (15 min, 1.1 km). Cada ruta tiene letra, tipo de línea y descripción, así que no depende solo del color.</li>
+          <li><strong>Decisión:</strong> elegir la ruta más conveniente —por ejemplo la A, más corta— y empezar a caminar siguiendo el trazo.</li>
+        </ol>
+        <p><strong>Modelo de color propuesto:</strong> HSL. Con un tono fijo para las rutas puedo variar la luminosidad para separar la ruta principal de la alternativa sin cambiar de familia de color. Es una propuesta de diseño: el contraste con el fondo se debe comprobar aparte, y la fuente no dice qué modelo usa internamente la aplicación.</p>
+      </section>
+
+      <!-- 4. Tres experimentos -->
+      <section id="laboratorio" aria-labelledby="h-laboratorio">
+        <h2 id="h-laboratorio">Laboratorio de color: tres experimentos</h2>
+        <p>En cada experimento primero escribí una predicción, luego medí con el simulador de la misión y al final comparé.</p>
+
+        <article>
+          <h3>Experimento 1 · Cuando desaparece el tono</h3>
+          <p><strong>Predicción:</strong> si R = G = B, el máximo y el mínimo serán iguales, delta será 0 y la saturación caerá a 0 %.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Datos medidos en negro, blanco y gris</caption>
+              <thead><tr><th scope="col">Caso</th><th scope="col">RGB</th><th scope="col">CMY</th><th scope="col">HSV</th><th scope="col">HSL</th><th scope="col">Máx / mín / Δ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Negro</th><td>0, 0, 0</td><td>100 %, 100 %, 100 %</td><td>0°, 0 %, 0 %</td><td>0°, 0 %, 0 %</td><td>0 / 0 / 0</td></tr>
+                <tr><th scope="row">Blanco</th><td>255, 255, 255</td><td>0 %, 0 %, 0 %</td><td>0°, 0 %, 100 %</td><td>0°, 0 %, 100 %</td><td>255 / 255 / 0</td></tr>
+                <tr><th scope="row">Gris</th><td>128, 128, 128</td><td>49.8 %, 49.8 %, 49.8 %</td><td>0°, 0 %, 50.2 %</td><td>0°, 0 %, 50.2 %</td><td>128 / 128 / 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Conclusión basada en valores:</strong> la predicción se cumplió. En los tres casos Δ = 0, así que la saturación es 0 % y el tono queda indefinido (se escribe 0° por convenio). Lo único que separa negro, gris y blanco es V: 0 %, 50.2 % y 100 %.</p>
+        </article>
+
+        <article>
+          <h3>Experimento 2 · Mismo sector, distinta intensidad</h3>
+          <p><strong>Predicción:</strong> si R sigue siendo el canal mayor, el tono se queda en 0° (sector rojo); al subir G y B, el mínimo sube, delta baja y la saturación también.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Datos de dos rojos con el mismo canal mayor</caption>
+              <thead><tr><th scope="col">RGB</th><th scope="col">CMY</th><th scope="col">HSV</th><th scope="col">HSL</th><th scope="col">Máx / mín / Δ</th></tr></thead>
+              <tbody>
+                <tr><td>128, 0, 0</td><td>49.8 %, 100 %, 100 %</td><td>0°, 100 %, 50.2 %</td><td>0°, 100 %, 25.1 %</td><td>128 / 0 / 128</td></tr>
+                <tr><td>128, 64, 64</td><td>49.8 %, 74.9 %, 74.9 %</td><td>0°, 50 %, 50.2 %</td><td>0°, 33.3 %, 37.6 %</td><td>128 / 64 / 64</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Conclusión basada en valores:</strong> V no cambió (50.2 %) porque el canal mayor sigue siendo 128. Delta bajó de 128 a 64, y por eso la saturación HSV bajó de 100 % a 50 %. En cambio L subió de 25.1 % a 37.6 %, porque el mínimo pasó de 0 a 64.</p>
+        </article>
+
+        <article>
+          <h3>Experimento 3 · Un color intermedio</h3>
+          <p><strong>Predicción:</strong> en RGB(64, 128, 192) el canal mayor es B y el menor es R; V usará 192 y L el promedio de 192 y 64, así que V y L serán distintos.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Datos del color intermedio</caption>
+              <thead><tr><th scope="col">RGB</th><th scope="col">CMY</th><th scope="col">HSV</th><th scope="col">HSL</th><th scope="col">Máx / mín / Δ</th></tr></thead>
+              <tbody>
+                <tr><td>64, 128, 192</td><td>74.9 %, 49.8 %, 24.7 %</td><td>210°, 66.7 %, 75.3 %</td><td>210°, 50.4 %, 50.2 %</td><td>192 / 64 / 128</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Conclusión basada en valores:</strong> V = 75.3 % porque 192 / 255 = 0.753, mientras que L = 50.2 % porque (192 + 64) / 2 = 128 y 128 / 255 = 0.502. El tono es 210° porque el canal mayor es azul: está en el sector azul del círculo.</p>
+        </article>
+      </section>
+
+      <!-- 5. Algoritmo -->
+      <section id="algoritmo" aria-labelledby="h-algoritmo">
+        <h2 id="h-algoritmo">De la fórmula al algoritmo</h2>
+        <h3>Pseudocódigo</h3>
+        <ol>
+          <li>Recibir R, G y B (0–255); devolver H en grados y S, V en porcentaje.</li>
+          <li><strong>Normalizar:</strong> dividir cada canal entre 255 para tenerlos de 0 a 1.</li>
+          <li>Encontrar <strong>Cmáx</strong> (el mayor), <strong>Cmín</strong> (el menor) y <strong>delta</strong> = Cmáx − Cmín.</li>
+          <li>V = Cmáx × 100.</li>
+          <li><strong>Caso acromático:</strong> si delta = 0, H = 0 y S = 0, y no se divide entre delta.</li>
+          <li>Si no, S = delta / Cmáx × 100 y H se calcula con la fórmula del canal que es Cmáx (rojo, verde o azul).</li>
+          <li>Si H queda negativo, sumarle 360° para dejarlo en [0, 360).</li>
+          <li>Devolver [H, S, V].</li>
+        </ol>
+        <h3>Función probada</h3>
+        <pre><code>function convertRGBtoHSV(r, g, b) {
+  const red = r / 255;
+  const green = g / 255;
+  const blue = b / 255;
+
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const delta = max - min;
+
+  let h = 0;
+  let s = 0;
+  let v = max * 100;
+
+  if (delta !== 0) {
+    s = (delta / max) * 100;
+
+    if (max === red) {
+      h = 60 * (((green - blue) / delta) % 6);
+    } else if (max === green) {
+      h = 60 * (((blue - red) / delta) + 2);
+    } else if (max === blue) {
+      h = 60 * (((red - green) / delta) + 4);
+    }
+
+    if (h &lt; 0) {
+      h += 360;
+    }
+  }
+
+  return [h, s, v];
+}</code></pre>
+        <p><strong>¿Por qué importa delta = 0?</strong> Cuando R, G y B son iguales (un gris, el blanco o el negro), delta vale 0. La fórmula del tono divide entre delta, así que sin esa condición el resultado sería <code>NaN</code>. Un gris no tiene tono, por eso se devuelve H = 0 y S = 0 por convenio. En mi bitácora, esa fue la corrección que hizo pasar la categoría de colores acromáticos en el Juez Oculto; la función superó las cuatro categorías.</p>
+        <p><strong>¿Por qué el tono es un ángulo?</strong> Los colores forman un círculo: rojo en 0°, verde en 120°, azul en 240°. Por eso 359° y 1° son casi el mismo rojo aunque los números estén lejos, y por eso se ajusta con mod 6 o sumando 360°.</p>
+
+        <div class="demo" aria-labelledby="h-demo">
+          <h3 id="h-demo">Pruébalo</h3>
+          <form id="conversor">
+            <label>R <input id="in-r" type="number" min="0" max="255" value="64" required /></label>
+            <label>G <input id="in-g" type="number" min="0" max="255" value="128" required /></label>
+            <label>B <input id="in-b" type="number" min="0" max="255" value="192" required /></label>
+            <button type="submit">Convertir a HSV</button>
+          </form>
+          <p id="salida" role="status" aria-live="polite">HSV = 210°, 66.7 %, 75.3 %</p>
+        </div>
+      </section>
+
+      <!-- 6. Glosario -->
+      <section id="glosario" aria-labelledby="h-glosario">
+        <h2 id="h-glosario">Glosario</h2>
+        <dl class="glossary">
+          <dt>Graficación por computadora</dt><dd>Convertir datos en imágenes que se pueden ver y explorar. <em>Ejemplo:</em> la gráfica de temperatura del clima.</dd>
+          <dt>Píxel</dt><dd>Una posición de la cuadrícula de una imagen rasterizada que guarda un color. <em>Ejemplo:</em> el píxel (2, 1) de una imagen de ancho 4.</dd>
+          <dt>Imagen rasterizada</dt><dd>Imagen guardada como cuadrícula de píxeles. <em>Ejemplo:</em> una foto del celular.</dd>
+          <dt>Gráfico vectorial</dt><dd>Imagen descrita con figuras y coordenadas en lugar de píxeles. <em>Ejemplo:</em> un logotipo SVG que se amplía sin perder nitidez.</dd>
+          <dt>RGBA</dt><dd>Cuatro canales por píxel: rojo, verde, azul y alfa (opacidad), cada uno de 0 a 255. <em>Ejemplo:</em> [55, 230, 193, 255] es #37E6C1 opaco.</dd>
+          <dt>Normalizar</dt><dd>Pasar un canal de 0–255 a 0–1 dividiendo entre 255. <em>Ejemplo:</em> 192 / 255 = 0.753.</dd>
+          <dt>Delta (Δ)</dt><dd>Diferencia entre el canal mayor y el menor. <em>Ejemplo:</em> en RGB(64, 128, 192), Δ = 192 − 64 = 128.</dd>
+          <dt>Tono (H)</dt><dd>La familia del color, medida como ángulo en un círculo. <em>Ejemplo:</em> 210° está en el sector azul.</dd>
+          <dt>Saturación (S)</dt><dd>Qué tan lejos está un color de un gris. <em>Ejemplo:</em> un gris tiene S = 0 %.</dd>
+          <dt>Valor (V)</dt><dd>En HSV, el canal normalizado más alto en porcentaje. <em>Ejemplo:</em> RGB(128, 0, 0) tiene V = 50.2 %.</dd>
+          <dt>Luminosidad (L)</dt><dd>En HSL, el promedio del canal mayor y el menor. <em>Ejemplo:</em> RGB(64, 128, 192) tiene L = 50.2 %.</dd>
+          <dt>Acromático</dt><dd>Color sin tono porque R = G = B y Δ = 0. <em>Ejemplo:</em> negro, gris o blanco.</dd>
+          <dt>CMY</dt><dd>Modelo de cian, magenta y amarillo, complemento del RGB, útil para entender la impresión. <em>Ejemplo:</em> el blanco es CMY 0 %, 0 %, 0 %.</dd>
+          <dt>GPU</dt><dd>Procesador con muchos núcleos que calcula gráficos en paralelo. <em>Ejemplo:</em> la tarjeta de video de una consola.</dd>
+          <dt>WebGL</dt><dd>Tecnología que permite usar la GPU desde el navegador para dibujar 2D y 3D. <em>Ejemplo:</em> los edificios 3D de un mapa web.</dd>
+        </dl>
+      </section>
+
+      <!-- 7. Cierre -->
+      <section id="conclusion" aria-labelledby="h-conclusion">
+        <h2 id="h-conclusion">Conclusión</h2>
+        <p><strong>Antes pensaba que</strong> V de HSV y L de HSL eran lo mismo: “el brillo del color”.</p>
+        <p><strong>La evidencia que cambió mi idea:</strong> con RGB(64, 128, 192) el laboratorio mostró V = 75.3 % y L = 50.2 %.</p>
+        <p><strong>Por qué cambió:</strong> V solo usa el canal mayor (192), mientras que L promedia el mayor y el menor ((192 + 64) / 2 = 128). Son dos maneras distintas de medir lo claro de un color, aunque partan del mismo RGB. También entendí que convertir RGB a HSV no pierde información: es el mismo color escrito en otras coordenadas.</p>
+      </section>
+
+      <section id="fuentes" aria-labelledby="h-fuentes">
+        <h2 id="h-fuentes">Fuentes y créditos</h2>
+        <ol>
+          <li>Wikipedia. <em>Sketchpad</em>. <a href="https://es.wikipedia.org/wiki/Sketchpad">https://es.wikipedia.org/wiki/Sketchpad</a>. Consultado el 14 de diciembre de 2026.</li>
+          <li>Wikipedia. <em>Sketchpad</em> (en inglés). <a href="https://en.wikipedia.org/wiki/Sketchpad">https://en.wikipedia.org/wiki/Sketchpad</a>. Consultado el 14 de diciembre de 2026.</li>
+          <li>Wikipedia. <em>Imagen de mapa de bits</em>. <a href="https://es.wikipedia.org/wiki/Imagen_de_mapa_de_bits">https://es.wikipedia.org/wiki/Imagen_de_mapa_de_bits</a>. Consultado el 14 de diciembre de 2026.</li>
+          <li>Wikipedia. <em>Unidad de procesamiento gráfico</em>. <a href="https://es.wikipedia.org/wiki/Unidad_de_procesamiento_gr%C3%A1fico">https://es.wikipedia.org/wiki/Unidad_de_procesamiento_gráfico</a>. Consultado el 14 de diciembre de 2026.</li>
+          <li>Mozilla. <em>WebGL API</em>, MDN Web Docs. <a href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API">https://developer.mozilla.org/es/docs/Web/API/WebGL_API</a>. Consultado el 14 de diciembre de 2026.</li>
+          <li>Google. <em>Ayuda de Google Maps</em>. <a href="https://support.google.com/maps/">https://support.google.com/maps/</a>. Consultado el 14 de diciembre de 2026.</li>
+          <li>Academia EmCode. <em>Misión 1 · Reconstruye el Núcleo Cromático</em>: muestra de ruta ficticia, simulador de color y plantilla del museo.</li>
+          <li><strong>Imágenes:</strong> las cinco ilustraciones (SVG) son de elaboración propia.</li>
+          <li><strong>Uso de IA:</strong> usé un asistente de IA como apoyo, como está registrado en la bitácora de la misión. Los valores de los experimentos se comprobaron con el simulador y con cálculos a mano.</li>
+        </ol>
+      </section>
+    </main>
+    <footer><p>Museo Web de la Evolución Gráfica · Joshua Castillo · Graficación, 2026</p></footer>
+
+    <script>
+      function convertRGBtoHSV(r, g, b) {
+        const red = r / 255, green = g / 255, blue = b / 255;
+        const max = Math.max(red, green, blue), min = Math.min(red, green, blue);
+        const delta = max - min;
+        let h = 0, s = 0;
+        const v = max * 100;
+        if (delta !== 0) {
+          s = (delta / max) * 100;
+          if (max === red) h = 60 * (((green - blue) / delta) % 6);
+          else if (max === green) h = 60 * (((blue - red) / delta) + 2);
+          else h = 60 * (((red - green) / delta) + 4);
+          if (h < 0) h += 360;
+        }
+        return [h, s, v];
+      }
+      const form = document.getElementById('conversor');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const clamp = (id) => Math.min(255, Math.max(0, Number(document.getElementById(id).value) || 0));
+        const [h, s, v] = convertRGBtoHSV(clamp('in-r'), clamp('in-g'), clamp('in-b'));
+        const f = (n) => Number(n.toFixed(1));
+        document.getElementById('salida').textContent = 'HSV = ' + f(h) + '°, ' + f(s) + ' %, ' + f(v) + ' %';
+      });
+    </script>
+  </body>
+</html>
